@@ -1,0 +1,215 @@
+/* ----- Reset & Base ----- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+  background-size: 300% 300%;
+  animation: bgShift 18s ease infinite;
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ----- Heading ----- */
+h1 {
+  font-size: 2.3em;
+  margin-bottom: 20px;
+  color: #e2e8f0;
+  text-shadow: 0 0 10px rgba(94, 234, 212, 0.3);
+  letter-spacing: 1px;
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Input Section ----- */
+.todo-input {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 750px;
+  justify-content: center;
+  margin-bottom: 25px;
+  animation: slideDown 1s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.todo-input input {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  transition: 0.3s;
+}
+
+.todo-input input:focus {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 10px rgba(94, 234, 212, 0.4);
+}
+
+.todo-input input::placeholder {
+  color: #cbd5e1;
+}
+
+#taskInput {
+  flex: 1;
+  min-width: 200px;
+}
+
+#taskDateTime {
+  width: 190px;
+}
+
+#addTaskBtn {
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.3);
+}
+
+#addTaskBtn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.5);
+}
+
+/* ----- Task List Section ----- */
+ul {
+  list-style: none;
+  width: 100%;
+  max-width: 750px;
+  padding: 0;
+  margin-top: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+li {
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: 12px;
+  padding: 15px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.6s ease;
+  border-left: 4px solid transparent;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.18);
+  border-left: 4px solid #3b82f6;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+.task-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.task-text {
+  font-size: 1em;
+  font-weight: 500;
+}
+
+small {
+  color: #cbd5e1;
+  font-size: 0.8em;
+  opacity: 0.9;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions button {
+  border: none;
+  background: transparent;
+  color: #f1f5f9;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.actions button:hover {
+  transform: scale(1.2);
+}
+
+/* Color accents for icons */
+.actions .complete:hover { color: #10b981; } /* teal green */
+.actions .edit:hover { color: #3b82f6; }     /* blue */
+.actions .delete:hover { color: #ef4444; }   /* red */
+
+/* ----- Completed Task ----- */
+.completed {
+  background: rgba(0, 0, 0, 0.25);
+  transform: scale(0.98);
+  opacity: 0.85;
+  border-left: 4px solid #10b981;
+}
+
+.completed .task-text {
+  text-decoration: line-through;
+  color: #94a3b8;
+  animation: completeFade 0.5s ease forwards;
+}
+
+@keyframes completeFade {
+  from { opacity: 1; }
+  to { opacity: 0.6; }
+}
+
+/* ----- Scrollbar Styling ----- */
+ul::-webkit-scrollbar {
+  width: 6px;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6, #06b6d4);
+  border-radius: 10px;
+}
+
+/* ----- Responsive Layout ----- */
+@media (max-width: 600px) {
+  .todo-input {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #taskDateTime, #addTaskBtn {
+    width: 100%;
+  }
+}

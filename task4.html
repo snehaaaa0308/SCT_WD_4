@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do Web App</title>
+  <link rel="stylesheet" href="task4.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📝 To-Do Web App</h1>
+
+    <div class="todo-input">
+      <input type="text" id="taskInput" placeholder="Add a new task..." />
+      <input type="datetime-local" id="taskDateTime" />
+      <button id="addTaskBtn">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskDateTime = document.getElementById("taskDateTime");
+    const addTaskBtn = document.getElementById("addTaskBtn");
+    const taskList = document.getElementById("taskList");
+
+    addTaskBtn.addEventListener("click", () => {
+      const taskText = taskInput.value.trim();
+      const dateTime = taskDateTime.value;
+      if (taskText === "") return;
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <div class="task-content">
+          <span class="task-text">${taskText}</span>
+          ${dateTime ? `<small>${new Date(dateTime).toLocaleString()}</small>` : ""}
+        </div>
+        <div class="actions">
+          <button class="complete">✔</button>
+          <button class="edit">✎</button>
+          <button class="delete">🗑</button>
+        </div>
+      `;
+
+      taskList.appendChild(li);
+      taskInput.value = "";
+      taskDateTime.value = "";
+
+      li.querySelector(".complete").addEventListener("click", () => {
+        li.classList.toggle("completed");
+      });
+
+      li.querySelector(".edit").addEventListener("click", () => {
+        const newText = prompt("Edit your task:", taskText);
+        if (newText) li.querySelector(".task-text").textContent = newText;
+      });
+
+      li.querySelector(".delete").addEventListener("click", () => {
+        li.remove();
+      });
+    });
+  </script>
+</body>
+</html>
